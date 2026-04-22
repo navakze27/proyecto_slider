@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Interactiva Segura</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <div id="login-section" class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow">
+                    <div class="card-header bg-dark text-white text-center">
+                        <h4>Acceso Restringido</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="login-form">
+                            <div class="mb-3">
+                                <label class="form-label">Usuario</label>
+                                <input type="text" id="username" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Contraseña</label>
+                                <input type="password" id="password" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                        </form>
+                        <div id="login-error" class="text-danger mt-3 text-center" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery-section" class="container mt-5" style="display: none;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Mi Galería Dinámica</h2>
+            <button id="btn-logout" class="btn btn-danger">Cerrar Sesión</button>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <form id="upload-form" class="d-flex gap-3 align-items-center">
+                    <input type="text" id="img-title" class="form-control" placeholder="Título de la imagen" required>
+                    <input type="file" id="img-file" class="form-control" accept="image/*" required>
+                    <button type="submit" class="btn btn-success text-nowrap">Subir Imagen</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="slider-container" class="carousel slide shadow mb-5" data-bs-ride="carousel">
+            <div class="carousel-inner bg-dark" id="carousel-inner-content" style="height: 500px;">
+                </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#slider-container" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#slider-container" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+        
+        <div class="card shadow">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">Administrar Imágenes</h5>
+            </div>
+            <ul class="list-group list-group-flush" id="admin-image-list">
+                </ul>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
